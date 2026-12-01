@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+/*
+ * FlashForge design system — "Obsidian Glass".
+ *
+ * A dark, glass-surfaced financial UI with ONE accent (violet → lavender).
+ * Change --ff-primary / --ff-primary-2 to re-theme the whole product.
+ *
+ * Layers (back → front):
+ *   canvas      --ff-background + a soft violet haze (body)
+ *   glass       translucent cards (.glass) with a 1px light edge + inner top highlight
+ *   elevated    opaque popovers/menus/dialogs (--ff-surface)
+ * Status colors (success/warning/danger/info) communicate state only.
+ */
+:root {
+  color-scheme: dark;
+
+  --ff-primary: #8b7cf6;
+  --ff-primary-2: #c4b8ff; /* lavender end of the accent ramp */
+  --ff-primary-hover: #9d90ff;
+  --ff-primary-soft: rgb(139 124 246 / 0.14);
+  --ff-primary-ring: rgb(139 124 246 / 0.42);
+
+  --ff-background: #08070c;
+  --ff-surface: #15141c; /* opaque: menus, dialogs, inputs */
+  --ff-surface-muted: rgb(255 255 255 / 0.035); /* inset panels inside glass */
+  --ff-border: rgb(255 255 255 / 0.075);
+  --ff-border-strong: rgb(255 255 255 / 0.14);
+
+  --ff-foreground: #f4f3f9;
+  --ff-muted: #a3a1b4;
+  --ff-subtle: #6f6c82;
+
+  --ff-success: #4ade80;
+  --ff-success-soft: rgb(74 222 128 / 0.12);
+  --ff-warning: #fbbf24;
+  --ff-warning-soft: rgb(251 191 36 / 0.12);
+  --ff-danger: #f87171;
+  --ff-danger-soft: rgb(248 113 113 / 0.12);
+  --ff-info: #7dd3fc;
+  --ff-info-soft: rgb(125 211 252 / 0.12);
+
+  --ff-radius: 14px;
+  --ff-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
+  --ff-shadow-sm: 0 2px 8px -2px rgb(0 0 0 / 0.5);
+  --ff-shadow-md: 0 18px 40px -20px rgb(0 0 0 / 0.75), 0 2px 8px rgb(0 0 0 / 0.35);
+  --ff-shadow-lg: 0 40px 80px -24px rgb(0 0 0 / 0.85);
+}
+
+@theme inline {
+  --color-primary: var(--ff-primary);
+  --color-primary-2: var(--ff-primary-2);
+  --color-primary-hover: var(--ff-primary-hover);
+  --color-primary-soft: var(--ff-primary-soft);
+  --color-primary-ring: var(--ff-primary-ring);
+  --color-background: var(--ff-background);
+  --color-surface: var(--ff-surface);
+  --color-surface-muted: var(--ff-surface-muted);
+  --color-border: var(--ff-border);
+  --color-border-strong: var(--ff-border-strong);
+  --color-foreground: var(--ff-foreground);
+  --color-muted: var(--ff-muted);
+  --color-subtle: var(--ff-subtle);
+  --color-success: var(--ff-success);
+  --color-success-soft: var(--ff-success-soft);
+  --color-warning: var(--ff-warning);
+  --color-warning-soft: var(--ff-warning-soft);
+  --color-danger: var(--ff-danger);
+  --color-danger-soft: var(--ff-danger-soft);
+  --color-info: var(--ff-info);
+  --color-info-soft: var(--ff-info-soft);
+
+  --radius-sm: calc(var(--ff-radius) - 6px);
+  --radius-md: calc(var(--ff-radius) - 2px);
+  --radius-lg: var(--ff-radius);
+  --radius-xl: calc(var(--ff-radius) + 8px);
+
+  --shadow-xs: var(--ff-shadow-xs);
+  --shadow-sm: var(--ff-shadow-sm);
+  --shadow-md: var(--ff-shadow-md);
+  --shadow-lg: var(--ff-shadow-lg);
+
+  --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, monospace;
+
+  --animate-shimmer: shimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes ff-pop {
+  from { opacity: 0; transform: scale(0.97) translateY(-2px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+@keyframes ff-drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-3%); }
+}
+
+@layer base {
+  * {
+    border-color: var(--ff-border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--ff-background);
+  }
+  body {
+    min-height: 100dvh;
+    color: var(--ff-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* Canvas: obsidian with a soft violet haze, top-left — the "light source" of the glass. */
+    background:
+      radial-gradient(1100px 620px at -8% -12%, rgb(139 124 246 / 0.16), transparent 60%),
+      radial-gradient(700px 420px at 108% -6%, rgb(255 255 255 / 0.045), transparent 60%),
+      linear-gradient(180deg, #0c0b11 0%, var(--ff-background) 40%);
+    background-attachment: fixed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ff-primary);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: rgb(139 124 246 / 0.35);
+  }
+  h1, h2, h3 {
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  /* Translucent glass card with a hairline edge and an inner top highlight. */
+  .glass {
+    position: relative;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.052) 0%, rgb(255 255 255 / 0.018) 100%);
+    border: 1px solid var(--ff-border);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.06),
+      0 24px 48px -28px rgb(0 0 0 / 0.8);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+  /* Raised glass: a little brighter, used for interactive tiles and inner cards. */
+  .glass-raised {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.07) 0%, rgb(255 255 255 / 0.025) 100%);
+    border: 1px solid rgb(255 255 255 / 0.09);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 12px 28px -18px rgb(0 0 0 / 0.8);
+  }
+  /* Hero glass: a violet "glow floor" rising from the bottom edge, with a lit bottom rim. */
+  .glass-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(80% 62% at 42% 104%, rgb(206 196 255 / 0.78) 0%, rgb(139 124 246 / 0.52) 28%, rgb(109 92 232 / 0.2) 52%, transparent 74%),
+      linear-gradient(180deg, rgb(255 255 255 / 0.055) 0%, rgb(255 255 255 / 0.015) 100%);
+    border: 1px solid rgb(255 255 255 / 0.11);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.09),
+      inset 0 -2px 0 rgb(196 184 255 / 0.55),
+      0 34px 70px -30px rgb(139 124 246 / 0.5);
+  }
+  .glass-hero::after {
+    /* Fine "signal" lines across the glow, like an oscilloscope trace. */
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 55%;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(176deg, transparent 0 9px, rgb(255 255 255 / 0.07) 9px 10px),
+      repeating-linear-gradient(184deg, transparent 0 13px, rgb(196 184 255 / 0.08) 13px 14px);
+    mask-image: linear-gradient(180deg, transparent, #000 75%);
+    animation: ff-drift 14s ease-in-out infinite;
+  }
+  /* The accent fill: violet → lavender. Used sparingly (logo tile, primary action, data highlights). */
+  .accent-fill {
+    background: linear-gradient(135deg, #a99bff 0%, var(--ff-primary) 45%, #6d5ce8 100%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 10px 30px -10px rgb(139 124 246 / 0.65);
+  }
+  /* Outlined pill used for tabs, filters and chips. */
+  .pill {
+    border: 1px solid var(--ff-border-strong);
+    border-radius: 9999px;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Large light-weight numerals for headline figures. */
+  .numeral {
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, rgb(255 255 255 / 0.04) 0px, rgb(255 255 255 / 0.09) 160px, rgb(255 255 255 / 0.04) 320px);
+    background-size: 800px 100%;
+    animation: var(--animate-shimmer);
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.12) transparent;
+  }
+  .hairline {
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.12), transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

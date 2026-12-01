@@ -1,0 +1,60 @@
+{
+  "network": "arbitrum",
+  "chainId": 42161,
+  "address": "0x7458b61845Fb59e355d42aa0b1AEA3142fb185E9",
+  "poolAddressesProvider": "0xa97684ead0e402dC232d5A977953DF7ECBaB3CDb",
+  "deployer": "0x43CC4599D298591Ac8D9ff8C2adDA261eC3fBEf8",
+  "owner": "0x43CC4599D298591Ac8D9ff8C2adDA261eC3fBEf8",
+  "deployTxHash": "0x910dcc2957ea2a930267143d9c3a9ac03999cb2000f5a11cd2aebaccf3d03bba",
+  "blockNumber": 528351587,
+  "routers": [
+    {
+      "id": "uniswap-v3",
+      "address": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+      "kind": 2
+    },
+    {
+      "id": "pancakeswap-v3",
+      "address": "0x32226588378236Fd0c7c4053999F88aC0e5cAc77",
+      "kind": 2
+    },
+    {
+      "id": "sushiswap-v2",
+      "address": "0x1b02dA8Cb0d097eB8D57A175b88c7D8b47997506",
+      "kind": 1
+    }
+  ],
+  "tokens": [
+    {
+      "symbol": "WETH",
+      "address": "0x82aF49447D8a07e3bd95BD0d56f35241523fBab1",
+      "decimals": 18
+    },
+    {
+      "symbol": "USDC",
+      "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "decimals": 6
+    },
+    {
+      "symbol": "USDT",
+      "address": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+      "decimals": 6
+    },
+    {
+      "symbol": "DAI",
+      "address": "0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1",
+      "decimals": 18
+    },
+    {
+      "symbol": "WBTC",
+      "address": "0x2f2a2543B76A4166549F7aaB2e75Bef0aefC5B0f",
+      "decimals": 8
+    },
+    {
+      "symbol": "ARB",
+      "address": "0x912CE59144191C1204E64559FE8253a0e49E6548",
+      "decimals": 18
+    }
+  ],
+  "deployedAt": "2026-11-28T18:39:31.410Z"
+}

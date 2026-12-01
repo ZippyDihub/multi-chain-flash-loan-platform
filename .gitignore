@@ -1,0 +1,40 @@
+# dependencies
+node_modules/
+contracts/node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# env & secrets — never commit
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+keystore/
+**/keystore/
+UTC--*
+.env.local
+
+# contracts build output
+contracts/artifacts/
+contracts/cache/
+contracts/typechain-types/
+contracts/coverage/
+contracts/coverage.json
+
+# misc
+.DS_Store
+**/.DS_Store
+coverage/
+npm-debug.log*
+.vercel

@@ -1,0 +1,26 @@
+{
+  "name": "flashforge-contracts",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy:polygon": "hardhat run scripts/deploy.ts --network polygon",
+    "verify:polygon": "hardhat run scripts/verify.ts --network polygon",
+    "deploy:ethereum": "hardhat run scripts/deploy.ts --network ethereum",
+    "verify:ethereum": "hardhat run scripts/verify.ts --network ethereum",
+    "deploy:bnb": "hardhat run scripts/deploy.ts --network bnb",
+    "verify:bnb": "hardhat run scripts/verify.ts --network bnb",
+    "deploy:arbitrum": "hardhat run scripts/deploy.ts --network arbitrum",
+    "verify:arbitrum": "hardhat run scripts/verify.ts --network arbitrum",
+    "clear": "rm -rf node_modules package-lock.json .next"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.2",
+    "@openzeppelin/contracts": "^5.6.1",
+    "@types/node": "^22.20.5",
+    "dotenv": "^18.0.8",
+    "hardhat": "^2.29.1",
+    "ts-node": "^10.9.2",
+    "typescript": "5.9"
+  }
+}
